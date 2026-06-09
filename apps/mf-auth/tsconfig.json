@@ -1,0 +1,13 @@
+{
+  "extends": "@contamais/tsconfig/react.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "baseUrl": ".",
+    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"],
+    "paths": {
+      "@contamais/ui": ["../../packages/ui/src/index.ts"],
+      "@contamais/shared": ["../../packages/shared/src/index.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

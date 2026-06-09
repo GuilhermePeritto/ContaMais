@@ -1,0 +1,30 @@
+{
+  "name": "@contamais/shell",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_OPTIONS=\"--require ../../scripts/file-polyfill.cjs\" vite --port 5173 --strictPort",
+    "build": "NODE_OPTIONS=\"--require ../../scripts/file-polyfill.cjs\" vite build",
+    "preview": "vite preview --port 5173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo \"(shell) sem lint dedicado\"",
+    "clean": "rm -rf dist .turbo node_modules/.vite"
+  },
+  "dependencies": {
+    "@contamais/shared": "workspace:*",
+    "@contamais/ui": "workspace:*",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@contamais/tsconfig": "workspace:*",
+    "@module-federation/vite": "^1.4.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

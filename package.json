@@ -1,0 +1,28 @@
+{
+  "name": "contamais",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ContaMais — controle financeiro para casais. Monorepo (Vite + React + Module Federation, NestJS + Prisma).",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "pnpm --filter @contamais/api test:e2e",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @contamais/api prisma:migrate",
+    "db:seed": "pnpm --filter @contamais/api prisma:seed",
+    "db:studio": "pnpm --filter @contamais/api prisma:studio",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.3",
+    "typescript": "^5.6.3"
+  }
+}

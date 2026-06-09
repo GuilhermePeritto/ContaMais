@@ -1,0 +1,36 @@
+{
+  "name": "@contamais/mf-auth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_OPTIONS=\"--require ../../scripts/file-polyfill.cjs\" vite --port 5003 --strictPort",
+    "build": "NODE_OPTIONS=\"--require ../../scripts/file-polyfill.cjs\" vite build",
+    "preview": "vite preview --port 5003 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "echo \"(mf-auth) sem lint dedicado\"",
+    "clean": "rm -rf dist .turbo node_modules/.vite"
+  },
+  "dependencies": {
+    "@contamais/shared": "workspace:*",
+    "@contamais/ui": "workspace:*",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@contamais/tsconfig": "workspace:*",
+    "@module-federation/vite": "^1.4.1",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

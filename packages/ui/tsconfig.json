@@ -1,0 +1,8 @@
+{
+  "extends": "@contamais/tsconfig/react.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": []
+  },
+  "include": ["src"]
+}

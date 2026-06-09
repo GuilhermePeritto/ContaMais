@@ -1,0 +1,113 @@
+// ContaMais — modelo de dados
+// Uma "Conta" (Account) é um espaço de finanças (ex.: Casa, Carro). Pessoas e
+// contas têm relação muitos-para-muitos via AccountMember: uma pessoa participa
+// de várias contas e uma conta pode ter vários membros. Cada conta tem suas
+// próprias categorias e lançamentos.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+enum MemberRole {
+  OWNER
+  MEMBER
+}
+
+enum InviteStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+model User {
+  id           String          @id @default(cuid())
+  name         String
+  email        String          @unique
+  passwordHash String
+  memberships  AccountMember[]
+  transactions Transaction[] // lançamentos que a pessoa criou
+  invitesSent  AccountInvite[] @relation("InvitedBy")
+  createdAt    DateTime        @default(now())
+}
+
+model Account {
+  id           String          @id @default(cuid())
+  name         String
+  icon         String          @default("💰")
+  color        String          @default("#05df9d")
+  members      AccountMember[]
+  categories   Category[]
+  transactions Transaction[]
+  invites      AccountInvite[]
+  createdAt    DateTime        @default(now())
+}
+
+model AccountMember {
+  id        String     @id @default(cuid())
+  accountId String
+  account   Account    @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      MemberRole @default(MEMBER)
+  joinedAt  DateTime   @default(now())
+
+  @@unique([accountId, userId])
+  @@index([userId])
+}
+
+model AccountInvite {
+  id          String       @id @default(cuid())
+  accountId   String
+  account     Account      @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  email       String // e-mail do convidado (minúsculo) — convite in-app
+  token       String       @unique // para aceite via link
+  status      InviteStatus @default(PENDING)
+  invitedById String
+  invitedBy   User         @relation("InvitedBy", fields: [invitedById], references: [id], onDelete: Cascade)
+  createdAt   DateTime     @default(now())
+
+  @@index([email, status])
+  @@index([accountId])
+}
+
+model Category {
+  id           String          @id @default(cuid())
+  name         String
+  icon         String
+  color        String
+  type         TransactionType
+  accountId    String
+  account      Account         @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+
+  @@index([accountId])
+}
+
+model Transaction {
+  id          String          @id @default(cuid())
+  description String
+  amountCents Int // sempre positivo; o sinal vem de `type`
+  type        TransactionType
+  date        DateTime // competência (armazenada à meia-noite UTC)
+  notes       String?
+  categoryId  String?
+  category    Category?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  authorId    String
+  author      User            @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  accountId   String
+  account     Account         @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  createdAt   DateTime        @default(now())
+
+  @@index([accountId, date])
+  @@index([categoryId])
+}

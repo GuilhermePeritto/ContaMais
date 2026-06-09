@@ -1,0 +1,29 @@
+.auth {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--sp-6);
+  max-width: var(--app-max-width);
+  margin: 0 auto;
+  gap: var(--sp-5);
+}
+.auth__logo {
+  text-align: center;
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.auth__logo span {
+  color: var(--c-primary);
+}
+.auth__sub {
+  text-align: center;
+  color: var(--c-text-muted);
+  margin-top: var(--sp-2);
+}
+.auth__hint {
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: var(--c-text-soft);
+}

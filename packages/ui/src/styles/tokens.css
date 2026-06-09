@@ -1,0 +1,129 @@
+/* ContaMais — Design Tokens
+   Inspirado no app do Nubank, com a cor principal em VERDE FLUORESCENTE.
+   Tema controlado por [data-theme="light|dark"] no <html>. */
+
+:root,
+[data-theme="light"] {
+  /* ----- superfícies ----- */
+  --c-bg: #f5f6f8;
+  --c-bg-elevated: #ffffff;
+  --c-surface: #ffffff;
+  --c-surface-2: #f0f2f5;
+  --c-border: #e8ebef;
+  --c-border-strong: #d6dbe2;
+
+  --c-text: #14171a;
+  --c-text-muted: #5a6573;
+  --c-text-soft: #8b95a3;
+  --c-text-inverse: #ffffff;
+
+  /* ----- marca: verde fluorescente ----- */
+  --c-primary: #00e07a;
+  --c-primary-hover: #00c96d;
+  --c-primary-soft: #def9ec;
+  --c-primary-contrast: #04261a; /* texto sobre o verde neon */
+
+  /* gradiente do cartão hero (estilo Nubank) */
+  --c-hero-from: #00e07a;
+  --c-hero-to: #00b58f;
+  --c-hero-text: #042b1d;
+
+  --c-accent: #00d3a7;
+  --c-accent-soft: #d6f7ef;
+
+  /* semântica financeira */
+  --c-income: #00b368;
+  --c-income-soft: #def4e8;
+  --c-expense: #ff4d6d;
+  --c-expense-soft: #ffe3e8;
+
+  --c-warning: #f5a524;
+  --c-warning-soft: #fdf1dc;
+  --c-danger: #ef4444;
+  --c-danger-soft: #fde4e4;
+  --c-info: #2f7df6;
+  --c-info-soft: #e1ecfe;
+
+  /* raio */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 30px;
+  --r-pill: 999px;
+
+  /* sombras */
+  --shadow-sm: 0 1px 2px rgba(20, 23, 26, 0.05);
+  --shadow-md: 0 6px 20px rgba(20, 23, 26, 0.07);
+  --shadow-lg: 0 16px 40px rgba(20, 23, 26, 0.12);
+  --shadow-primary: 0 10px 28px rgba(0, 224, 122, 0.4);
+
+  /* espaçamento */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* tipografia */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 15px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+  --fs-3xl: 34px;
+
+  --app-max-width: 480px;
+  --tabbar-h: 72px;
+
+  --transition: 160ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --c-bg: #0a0c0f;
+  --c-bg-elevated: #14181d;
+  --c-surface: #161b21;
+  --c-surface-2: #1e242c;
+  --c-border: #262d36;
+  --c-border-strong: #343d48;
+
+  --c-text: #eef2f6;
+  --c-text-muted: #9aa7b5;
+  --c-text-soft: #6b7783;
+  --c-text-inverse: #04261a;
+
+  --c-primary: #00e988;
+  --c-primary-hover: #1fef96;
+  --c-primary-soft: #06291d;
+  --c-primary-contrast: #04261a;
+
+  --c-hero-from: #00e082;
+  --c-hero-to: #009e8a;
+  --c-hero-text: #04261a;
+
+  --c-accent: #18e0bd;
+  --c-accent-soft: #0a2e2a;
+
+  --c-income: #2fd98a;
+  --c-income-soft: #0c3023;
+  --c-expense: #ff5f7a;
+  --c-expense-soft: #38161f;
+
+  --c-warning: #f5b54a;
+  --c-warning-soft: #352a14;
+  --c-danger: #ff5a5a;
+  --c-danger-soft: #371a1a;
+  --c-info: #4f95ff;
+  --c-info-soft: #122844;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --shadow-primary: 0 10px 28px rgba(0, 233, 136, 0.28);
+}
